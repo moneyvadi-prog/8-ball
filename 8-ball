@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magic 8 Ball</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      padding: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .ball-wrapper {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 0 auto 20px;
+      cursor: pointer;
+    }
+
+    .ball {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #111827, #000);
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer {
+      background: rgba(30,58,138,0.95);
+      padding: 16px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 16px;
+      width: 150px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <h2>Magic 8 Ball 🎱</h2>
+
+  <input id="question" placeholder="Sorunu yaz…" />
+
+  <div class="ball-wrapper" onclick="shakeBall()">
+    <div class="ball">
+      <div id="answer" class="answer">
+        Sorunu yaz ve topa dokun
+      </div>
+    </div>
+  </div>
+
+  <button onclick="shakeBall()">Sor ve Öğren</button>
+  <div class="hint">Topa dokunman yeterli</div>
+</div>
+
+<!-- Ses -->
+<audio id="shakeSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-quick-win-video-game-notification-269.wav" type="audio/wav">
+</audio>
+
+<script>
+  const answers = [
+    "Evet.",
+    "Hayır.",
+    "Tekrar dene.",
+    "Büyük ihtimalle.",
+    "Kesinlikle!",
+    "Şüpheli…",
+    "Odaklan ve tekrar sor.",
+    "Olabilir.",
+    "Hiç sanmıyorum.",
+    "Yol açık."
+  ];
+
+  function shakeBall() {
+    // Ses
+    const sound = document.getElementById("shakeSound");
+    sound.currentTime = 0;
+    sound.play();
+
+    // Titreşim (mobil destekliyse)
+    if (navigator.vibrate) {
+      navigator.vibrate(60);
+    }
+
+    // Rastgele cevap
+    const randomAnswer = answers[Math.floor(Math.random() * answers.length)];
+    document.getElementById("answer").innerText = randomAnswer;
+  }
+</script>
+
+</body>
+</html>
